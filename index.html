@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parklane Baker's & Sweets – Anantapur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF6EC;--warm:#FFFBF4;--gold:#C8860A;--gold-l:#F0A830;
+  --gold-p:#FDE9B0;--br:#5C3A1E;--brd:#3B220E;
+  --txt:#2E1B0E;--muted:#7A5C3A;--border:#E8D5B0;
+  --z:#CB202D;--s:#FC8019;--wa:#25D366;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--txt);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--brd);height:64px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold)}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--gold-l);font-size:1.25rem;font-weight:700}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{color:#EDD9B0;font-size:0.82rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold-l)}
+.nav-order{background:var(--gold);color:var(--brd)!important;padding:.35rem .9rem;border-radius:2rem;font-weight:700!important}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(150deg,#2A1508 0%,#6B3A15 50%,#4A2510 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C8860A' fill-opacity='0.06'%3E%3Cpath d='M40 0C17.9 0 0 17.9 0 40s17.9 40 40 40 40-17.9 40-40S62.1 0 40 0zm0 72C22.4 72 8 57.6 8 40S22.4 8 40 8s32 14.4 32 32-14.4 32-32 32z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(200,134,10,.15);border:1px solid rgba(200,134,10,.4);color:var(--gold-l);font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem 1.2rem;border-radius:2rem;margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5.5rem);color:#FDF0D5;line-height:1.05;font-weight:900;margin-bottom:.5rem}
+.hero h1 em{color:var(--gold-l);font-style:normal}
+.hero-tagline{font-family:'Playfair Display',serif;font-style:italic;color:#C8A870;font-size:1.2rem;margin-bottom:1.5rem}
+.hero-pills{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.07);border:1px solid rgba(200,134,10,.25);border-radius:2rem;padding:.35rem .9rem;color:#DEC89A;font-size:.8rem}
+.pill strong{color:#FDF0D5}
+.hero-services{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.svc{display:flex;align-items:center;gap:.4rem;color:#B89A70;font-size:.8rem}
+.hero-cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.8rem;border-radius:.5rem;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s;border:none;cursor:pointer}
+.btn-z{background:var(--z);color:#fff;box-shadow:0 4px 20px rgba(203,32,45,.35)}
+.btn-sw{background:var(--s);color:#fff;box-shadow:0 4px 20px rgba(252,128,25,.35)}
+.btn-wa2{background:var(--wa);color:#fff;box-shadow:0 4px 16px rgba(37,211,102,.35)}
+.btn:hover{transform:translateY(-3px)}
+
+/* STATS BAR */
+.stats-bar{background:var(--brd);border-bottom:1px solid rgba(200,134,10,.3);padding:1.2rem 2rem}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:1rem}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold-l);font-weight:900;line-height:1}
+.stat-lbl{font-size:.7rem;color:#C8A870;text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem}
+
+/* SECTION */
+section{padding:4.5rem 1.5rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.sh{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--brd);font-weight:700;line-height:1.2;margin-bottom:.65rem}
+.sd{color:var(--muted);font-size:.95rem;line-height:1.7}
+.ctr{text-align:center}
+.wrap{max-width:1100px;margin:0 auto}
+
+/* MENU */
+.menu-sec{background:var(--warm)}
+.tabs{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:1.8rem 0 2rem}
+.tab{padding:.4rem 1rem;border-radius:2rem;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s}
+.tab.on,.tab:hover{background:var(--brd);color:var(--gold-l);border-color:var(--brd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.25rem}
+.card{background:var(--cream);border:1px solid var(--border);border-radius:1rem;overflow:hidden;transition:transform .2s,box-shadow .2s;display:none}
+.card.on{display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(92,58,30,.12)}
+.card-img{width:100%;height:150px;object-fit:cover;display:block}
+.card-body{padding:.9rem 1rem 1rem;flex:1;display:flex;flex-direction:column}
+.card-name{font-family:'Playfair Display',serif;font-size:.97rem;font-weight:700;color:var(--brd);margin-bottom:.2rem}
+.card-desc{font-size:.78rem;color:var(--muted);line-height:1.45;margin-bottom:.5rem;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between}
+.card-price{font-size:.85rem;font-weight:700;color:var(--gold)}
+.vt{display:inline-block;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:1rem}
+.v{background:#E8F5E9;color:#2E7D32}
+.nv{background:#FEEBE9;color:#C62828}
+
+/* REVIEWS */
+.reviews-sec{background:var(--cream)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-top:2rem}
+.review-card{background:var(--warm);border:1px solid var(--border);border-radius:1rem;padding:1.25rem}
+.rv-stars{color:var(--gold-l);font-size:1rem;letter-spacing:.05em;margin-bottom:.5rem}
+.rv-text{font-size:.88rem;color:var(--txt);line-height:1.65;font-style:italic;margin-bottom:.8rem}
+.rv-author{font-size:.78rem;color:var(--muted);font-weight:500}
+
+/* GALLERY */
+.gallery-sec{background:var(--brd);padding:4rem 1.5rem}
+.gallery-sec .sh{color:#FDF0D5}
+.gallery-sec .tag{color:var(--gold-l)}
+.gallery-sec .sd{color:#C8B090}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem;margin-top:2rem}
+.photo-grid img{width:100%;height:200px;object-fit:cover;border-radius:.75rem;display:block;transition:transform .25s}
+.photo-grid img:hover{transform:scale(1.03)}
+.photo-placeholder{width:100%;height:200px;background:rgba(255,255,255,.06);border-radius:.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:rgba(200,134,10,.6);font-size:.8rem;border:1px dashed rgba(200,134,10,.25)}
+
+/* ABOUT */
+.about-sec{background:var(--warm)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.info-list{list-style:none;margin-top:1.25rem;display:flex;flex-direction:column;gap:.65rem}
+.info-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.88rem;color:var(--muted)}
+.info-list li strong{color:var(--brd)}
+.about-card{background:var(--cream);border:1px solid var(--border);border-radius:1rem;padding:2rem;text-align:center}
+.about-icon{font-size:3.5rem;margin-bottom:1rem}
+.about-q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--brd);line-height:1.7;margin-bottom:1.5rem}
+.services-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.svc-badge{background:var(--gold-p);color:var(--brd);font-size:.75rem;font-weight:600;padding:.35rem .8rem;border-radius:2rem}
+
+/* CONTACT */
+.contact-sec{background:var(--brd)}
+.contact-sec .sh{color:#FDF0D5}
+.contact-sec .tag{color:var(--gold-l)}
+.contact-sec .sd{color:#C8B090}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.ci{display:flex;gap:.9rem;background:rgba(255,255,255,.06);border:1px solid rgba(200,134,10,.2);border-radius:.75rem;padding:1rem;margin-bottom:.8rem;align-items:flex-start}
+.ci-icon{width:38px;height:38px;background:rgba(200,134,10,.15);border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-lbl{font-size:.68rem;color:#C8A870;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem}
+.ci-val{font-size:.9rem;font-weight:500;color:#FDF0D5}
+.ci-val a{color:var(--gold-l);text-decoration:none}
+.cta-btns{display:flex;flex-direction:column;gap:.7rem;margin-top:1.2rem}
+.map-frame{border-radius:1rem;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(200,134,10,.2)}
+.map-frame iframe{width:100%;height:260px;border:none;display:block;filter:grayscale(20%)}
+.map-caption{padding:.9rem 1.1rem;font-size:.8rem;color:#C8A870}
+.map-caption strong{color:#FDF0D5}
+
+footer{background:#220E02;color:#C8A870;text-align:center;padding:1.8rem;font-size:.82rem;border-top:2px solid var(--gold)}
+footer strong{color:var(--gold-l)}
+
+.fade{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.fade.in{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:1.75rem}
+  .stats-inner{gap:.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Parklane Baker's</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-order" href="#order">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge">⭐ Anantapur's Favourite Bakery</div>
+    <h1>Parklane<br><em>Baker's & Sweets</em></h1>
+    <div class="hero-tagline">Fresh from our kitchen, straight to your door</div>
+    <div class="hero-pills">
+      <span class="pill">⭐⭐⭐⭐ <strong>3.9 / 5</strong> &nbsp; 1,913 Google Reviews</span>
+      <span class="pill">⏰ <strong>9:30 AM – 9:30 PM</strong> Daily</span>
+      <span class="pill">📍 <strong>Subash Road, Anantapur</strong></span>
+    </div>
+    <div class="hero-services">
+      <span class="svc">🛵 Delivery</span>
+      <span class="svc">🍽️ Dine-in</span>
+      <span class="svc">🚗 Drive-through</span>
+      <span class="svc">📦 No-contact Delivery</span>
+    </div>
+    <div class="hero-cta" id="order">
+      <a class="btn btn-z" href="https://www.zomato.com/anantapur/parklane-bakers-anantapur-locality/order" target="_blank">🍽️ Order on Zomato</a>
+      <a class="btn btn-sw" href="https://www.swiggy.com/city/anantapur/parklane-bakers-pilligundla-subash-road-rest211085" target="_blank">🛵 Order on Swiggy</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">3.9★</div><div class="stat-lbl">Google Rating</div></div>
+    <div class="stat-item"><div class="stat-num">1,913</div><div class="stat-lbl">Total Reviews</div></div>
+    <div class="stat-item"><div class="stat-num">18.5K</div><div class="stat-lbl">Delivery Ratings</div></div>
+    <div class="stat-item"><div class="stat-num">₹200–400</div><div class="stat-lbl">Price Per Person</div></div>
+    <div class="stat-item"><div class="stat-num">16+</div><div class="stat-lbl">Menu Categories</div></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="ctr fade">
+      <div class="tag">Our Menu</div>
+      <h2 class="sh">Everything You're Craving</h2>
+      <p class="sd" style="max-width:500px;margin:0 auto">Cakes, pizzas, burgers, rolls, fried rice, noodles, juices and more — all made fresh daily at Parklane Baker's.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab on" onclick="filter('all',this)">All</button>
+      <button class="tab" onclick="filter('cake',this)">Cakes 🎂</button>
+      <button class="tab" onclick="filter('pizza',this)">Pizza 🍕</button>
+      <button class="tab" onclick="filter('burger',this)">Burgers 🍔</button>
+      <button class="tab" onclick="filter('rice',this)">Fried Rice 🍛</button>
+      <button class="tab" onclick="filter('snack',this)">Snacks & Rolls 🥐</button>
+      <button class="tab" onclick="filter('dessert',this)">Desserts 🍰</button>
+      <button class="tab" onclick="filter('drinks',this)">Drinks 🥤</button>
+    </div>
+    <div class="grid">
+      <!-- CAKES -->
+      <div class="card on" data-cat="cake">
+        <img class="card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&fit=crop" alt="Butter Cream Cake" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Butter Cream Cake</div><div class="card-desc">Soft sponge layered with rich butter cream frosting — Anantapur's celebration classic.</div><div class="card-foot"><span class="card-price">₹550 / Kg</span></div></div>
+      </div>
+      <div class="card on" data-cat="cake">
+        <img class="card-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80&fit=crop" alt="Black Forest Cake" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Black Forest Cake</div><div class="card-desc">Rich chocolate sponge with cherries, fresh cream and dark chocolate shavings.</div><div class="card-foot"><span class="card-price">₹550 / Kg</span></div></div>
+      </div>
+      <div class="card on" data-cat="cake">
+        <img class="card-img" src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=80&fit=crop" alt="Fresh Cream Cake" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Fresh Cream Cake</div><div class="card-desc">Light and airy fresh cream cake — pineapple, strawberry or vanilla flavour.</div><div class="card-foot"><span class="card-price">₹550 / Kg</span></div></div>
+      </div>
+      <div class="card on" data-cat="cake">
+        <img class="card-img" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=400&q=80&fit=crop" alt="Special Gateau" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Special Gateau</div><div class="card-desc">Premium layered gateau with ganache and cream — perfect for weddings and anniversaries.</div><div class="card-foot"><span class="card-price">₹240 – ₹550</span></div></div>
+      </div>
+      <div class="card on" data-cat="cake">
+        <img class="card-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&q=80&fit=crop" alt="Cheese Cake" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Cheese Cake</div><div class="card-desc">Creamy classic cheesecake with biscuit base — baked fresh and chilled to perfection.</div><div class="card-foot"><span class="card-price">₹260 onwards</span></div></div>
+      </div>
+      <!-- PIZZA -->
+      <div class="card on" data-cat="pizza">
+        <img class="card-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80&fit=crop" alt="Veg Pizza" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Veg Manchurian Pizza</div><div class="card-desc">A desi fusion — crispy base topped with rich manchurian sauce and fresh veggies.</div><div class="card-foot"><span class="card-price">₹150 – ₹250</span></div></div>
+      </div>
+      <div class="card on" data-cat="pizza">
+        <img class="card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80&fit=crop" alt="Capsicum Cheese Pizza" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Capsicum Cheese Pizza</div><div class="card-desc">Golden corn, sliced jalapeño, cheese sauce and loaded cheese on a crispy crust.</div><div class="card-foot"><span class="card-price">₹150 – ₹250</span></div></div>
+      </div>
+      <div class="card on" data-cat="pizza">
+        <img class="card-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80&fit=crop" alt="Chicken Cheese Pizza" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt nv">Non-Veg</span><div class="card-name">Chicken Cheese Pizza</div><div class="card-desc">Savory chicken chunks with melted cheese blend on a flavour-packed crispy base.</div><div class="card-foot"><span class="card-price">₹200 – ₹300</span></div></div>
+      </div>
+      <div class="card on" data-cat="pizza">
+        <img class="card-img" src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400&q=80&fit=crop" alt="Chicken Tikka Pizza" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt nv">Non-Veg</span><div class="card-name">Chicken Tikka Pizza</div><div class="card-desc">Indian spiced chicken tikka with veggies and cheese — a desi pizza favourite.</div><div class="card-foot"><span class="card-price">₹200 – ₹320</span></div></div>
+      </div>
+      <!-- BURGERS -->
+      <div class="card on" data-cat="burger">
+        <img class="card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80&fit=crop" alt="Paneer Cheese Burger" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Paneer Cheese Burger</div><div class="card-desc">Crispy paneer patty with cheese, lettuce and our special in-house sauce.</div><div class="card-foot"><span class="card-price">₹80 – ₹120</span></div></div>
+      </div>
+      <div class="card on" data-cat="burger">
+        <img class="card-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80&fit=crop" alt="Veg Sandwich" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Veg Sandwich</div><div class="card-desc">Freshly grilled sandwich loaded with vegetables, cheese and signature spreads.</div><div class="card-foot"><span class="card-price">₹50 – ₹100</span></div></div>
+      </div>
+      <!-- FRIED RICE & NOODLES -->
+      <div class="card on" data-cat="rice">
+        <img class="card-img" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80&fit=crop" alt="Chicken Fried Rice" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt nv">Non-Veg</span><div class="card-name">Chicken Fried Rice</div><div class="card-desc">Wholesome stir-fried rice topped with juicy chicken chunks and grated vegetables.</div><div class="card-foot"><span class="card-price">₹120 – ₹160</span></div></div>
+      </div>
+      <div class="card on" data-cat="rice">
+        <img class="card-img" src="https://images.unsplash.com/photo-1600850056064-a8b380df8395?w=400&q=80&fit=crop" alt="Gobi Fried Rice" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Gobi Fried Rice</div><div class="card-desc">Aromatic fried rice with crispy cauliflower, vegetables and soy-ginger sauce.</div><div class="card-foot"><span class="card-price">₹100 – ₹140</span></div></div>
+      </div>
+      <div class="card on" data-cat="rice">
+        <img class="card-img" src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80&fit=crop" alt="Gobi Noodles" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Gobi Noodles</div><div class="card-desc">Tossed noodles with crispy gobi, fresh vegetables and tangy Indo-Chinese sauces.</div><div class="card-foot"><span class="card-price">₹100 – ₹140</span></div></div>
+      </div>
+      <!-- SNACKS -->
+      <div class="card on" data-cat="snack">
+        <img class="card-img" src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=400&q=80&fit=crop" alt="Veg Puff" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Veg Puff</div><div class="card-desc">Crispy flaky pastry with spiced paneer and vegetable filling — best enjoyed hot.</div><div class="card-foot"><span class="card-price">₹20 – ₹35</span></div></div>
+      </div>
+      <div class="card on" data-cat="snack">
+        <img class="card-img" src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&q=80&fit=crop" alt="Paneer Tikka Roll" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Paneer Tikka Roll (Frankie)</div><div class="card-desc">Smoky paneer tikka wrapped in a soft roti with chutneys and crispy onions.</div><div class="card-foot"><span class="card-price">₹80 – ₹100</span></div></div>
+      </div>
+      <div class="card on" data-cat="snack">
+        <img class="card-img" src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=400&q=80&fit=crop" alt="Chicken Roll" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt nv">Non-Veg</span><div class="card-name">Chicken Garlic Cheese Roll</div><div class="card-desc">Juicy chicken strips, garlic mayo and melted cheese rolled in fresh bread.</div><div class="card-foot"><span class="card-price">₹100 – ₹130</span></div></div>
+      </div>
+      <div class="card on" data-cat="snack">
+        <img class="card-img" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80&fit=crop" alt="Samosa" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Samosa</div><div class="card-desc">Crispy pastry pockets filled with spiced potatoes — a timeless tea-time snack.</div><div class="card-foot"><span class="card-price">₹15 – ₹25</span></div></div>
+      </div>
+      <!-- DESSERTS -->
+      <div class="card on" data-cat="dessert">
+        <img class="card-img" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80&fit=crop" alt="Pastry" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Fresh Cream Pastry</div><div class="card-desc">Individual pastry slices topped with whipped cream and seasonal fruit garnish.</div><div class="card-foot"><span class="card-price">₹40 – ₹80</span></div></div>
+      </div>
+      <div class="card on" data-cat="dessert">
+        <img class="card-img" src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400&q=80&fit=crop" alt="Chocolate Box" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Love Chocolate Box</div><div class="card-desc">A beautiful assorted chocolate gift box — perfect for any occasion or loved one.</div><div class="card-foot"><span class="card-price">₹200 – ₹400</span></div></div>
+      </div>
+      <div class="card on" data-cat="dessert">
+        <img class="card-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80&fit=crop" alt="Pudding" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Pudding</div><div class="card-desc">Silky smooth cold pudding in caramel and chocolate — a Parklane favourite dessert.</div><div class="card-foot"><span class="card-price">₹60 – ₹100</span></div></div>
+      </div>
+      <!-- DRINKS -->
+      <div class="card on" data-cat="drinks">
+        <img class="card-img" src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400&q=80&fit=crop" alt="Ice Cream" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Ice Cream – Scoop & Tub</div><div class="card-desc">Single and double scoops or take-home tubs in multiple refreshing flavours.</div><div class="card-foot"><span class="card-price">₹30 – ₹300</span></div></div>
+      </div>
+      <div class="card on" data-cat="drinks">
+        <img class="card-img" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80&fit=crop" alt="Fresh Juice" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Fresh Juices</div><div class="card-desc">15+ varieties of fresh fruit juices — cold and refreshing for Anantapur's hot days.</div><div class="card-foot"><span class="card-price">₹40 – ₹80</span></div></div>
+      </div>
+      <div class="card on" data-cat="drinks">
+        <img class="card-img" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80&fit=crop" alt="Strawberry Milkshake" onerror="this.style.display='none'">
+        <div class="card-body"><span class="vt v">Veg</span><div class="card-name">Milkshakes & Beverages</div><div class="card-desc">Thick strawberry milkshakes, cool drinks and other chilled beverages to cool you down.</div><div class="card-foot"><span class="card-price">₹60 – ₹120</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-sec" id="reviews">
+  <div class="wrap">
+    <div class="ctr fade">
+      <div class="tag">Customer Reviews</div>
+      <h2 class="sh">What Anantapur Says</h2>
+      <p class="sd" style="max-width:480px;margin:0 auto">1,913 Google reviews · 18,500+ Zomato delivery ratings · Loved by families, couples and foodies across the city.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">"The best pizza I had for the first time. The base is crunchy outside and soft inside. I had to stop eating after the first bite to take a photo!"</div>
+        <div class="rv-author">Roshan Stark · Local Guide · 44 reviews</div>
+      </div>
+      <div class="review-card fade">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">"Best place for a party day out. Loved the ambience. Good atmosphere. The food was perfect — great experience overall for the whole group."</div>
+        <div class="rv-author">Safiya Dudekula · Verified Customer</div>
+      </div>
+      <div class="review-card fade">
+        <div class="rv-stars">★★★★☆</div>
+        <div class="rv-text">"Very nice place for everyone to visit in Anantapur. Great for families to celebrate birthdays, anniversaries — the cakes and cheese cakes are amazing."</div>
+        <div class="rv-author">Raziya · Verified Customer</div>
+      </div>
+      <div class="review-card fade">
+        <div class="rv-stars">★★★★☆</div>
+        <div class="rv-text">"We ordered gobi noodles, veg sandwich and desserts. Everything was delicious. Very nice place to sit and spend time with friends and family."</div>
+        <div class="rv-author">Google Review · Anantapur</div>
+      </div>
+      <div class="review-card fade">
+        <div class="rv-stars">★★★★☆</div>
+        <div class="rv-text">"Service is good. The ambience is lovely and the cakes are freshly made. One of the better cake shops in Anantapur — will definitely visit again."</div>
+        <div class="rv-author">Google Review · Anantapur</div>
+      </div>
+      <div class="review-card fade">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">"Celebrating birthdays here has become a tradition for our family. The custom cakes are beautiful and taste even better than they look!"</div>
+        <div class="rv-author">Google Review · Anantapur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="ctr fade">
+      <div class="tag">Photos & Gallery</div>
+      <h2 class="sh">Fresh From Our Kitchen</h2>
+      <p class="sd" style="max-width:420px;margin:0 auto">A glimpse of the cakes, food and ambience at Parklane Baker's & Sweets, Anantapur.</p>
+    </div>
+    <div class="photo-grid">
+      <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=80&fit=crop" alt="Birthday Cake" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🎂</span><span>Cake Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=400&q=80&fit=crop" alt="Black Forest Cake" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🍫</span><span>Cake Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80&fit=crop" alt="Pizza" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🍕</span><span>Pizza Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80&fit=crop" alt="Burger" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🍔</span><span>Burger Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80&fit=crop" alt="Juices" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🥤</span><span>Drinks Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400&q=80&fit=crop" alt="Ice Cream" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🍦</span><span>Ice Cream Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80&fit=crop" alt="Fried Rice" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🍛</span><span>Food Photo</span></div>'">
+      <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80&fit=crop" alt="Pastry" loading="lazy" onerror="this.outerHTML='<div class=photo-placeholder><span style=font-size:2rem>🧁</span><span>Pastry Photo</span></div>'">
+    </div>
+    <p style="text-align:center;color:rgba(200,134,10,.5);font-size:.78rem;margin-top:1.25rem">📸 Demo photos shown above — actual store photos will be added after client confirms</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="fade">
+        <div class="tag">About Us</div>
+        <h2 class="sh">Anantapur's Most Loved Bakery & Restaurant</h2>
+        <p class="sd">Parklane Baker's & Sweets is located in the Sree Devi Complex on Subash Road, Anantapur. We serve everything from custom celebration cakes to pizzas, burgers, fried rice and fresh juices — under one roof.</p>
+        <p class="sd" style="margin-top:.75rem">With 1,913+ Google reviews and 18,500+ Zomato ratings, we are Anantapur's go-to bakery and café for families, couples and food lovers.</p>
+        <ul class="info-list">
+          <li>📍 <div><strong>Address:</strong> 15, Adimurthy Nagar, Gulzarpet, Subash Road, Anantapur – 515001 (Inside Sree Devi Complex)</div></li>
+          <li>📞 <div><strong>Phone:</strong> +91 77806 83283</div></li>
+          <li>⏰ <div><strong>Hours:</strong> Monday – Sunday · 9:30 AM to 9:30 PM</div></li>
+          <li>💳 <div><strong>Payments:</strong> Credit Cards & Online Payment Accepted</div></li>
+          <li>🚀 <div><strong>Delivery:</strong> Zomato (30–40 min) & Swiggy (25–40 min)</div></li>
+          <li>💰 <div><strong>Price Range:</strong> ₹200 – ₹400 per person</div></li>
+        </ul>
+      </div>
+      <div class="about-card fade">
+        <div class="about-icon">🎂</div>
+        <div class="about-q">"Every cake is a canvas, every meal a memory. We serve Anantapur with love — from our kitchen to your home."</div>
+        <div class="services-row">
+          <span class="svc-badge">🛵 Home Delivery</span>
+          <span class="svc-badge">🍽️ Dine-in</span>
+          <span class="svc-badge">🚗 Drive-through</span>
+          <span class="svc-badge">📦 No-contact Delivery</span>
+          <span class="svc-badge">🎂 Custom Cakes</span>
+          <span class="svc-badge">🎁 Gift Boxes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="fade">
+        <div class="tag">Find Us</div>
+        <h2 class="sh">Visit or Order Today</h2>
+        <p class="sd" style="margin-bottom:1.5rem;color:#C8B090">Walk in to our store in Anantapur or order online through Zomato & Swiggy for fast delivery.</p>
+        <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-lbl">Address</div><div class="ci-val">15, Adimurthy Nagar, Gulzarpet, Subash Road, Anantapur – 515001 (Sree Devi Complex)</div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val"><a href="tel:+917780683283">+91 77806 83283</a></div></div></div>
+        <div class="ci"><div class="ci-icon">⏰</div><div><div class="ci-lbl">Open Hours</div><div class="ci-val">Monday – Sunday · 9:30 AM to 9:30 PM</div></div></div>
+        <div class="ci"><div class="ci-icon">🚀</div><div><div class="ci-lbl">Order Online</div><div class="ci-val">Zomato · Swiggy · Dine-in · Drive-through</div></div></div>
+        <div class="cta-btns">
+          <a class="btn btn-wa2" href="https://wa.me/917780683283" target="_blank">💬 Chat on WhatsApp</a>
+          <a class="btn btn-z" href="https://www.zomato.com/anantapur/parklane-bakers-anantapur-locality/order" target="_blank">🍽️ Order on Zomato</a>
+          <a class="btn btn-sw" href="https://www.swiggy.com/city/anantapur/parklane-bakers-pilligundla-subash-road-rest211085" target="_blank">🛵 Order on Swiggy</a>
+        </div>
+      </div>
+      <div class="map-frame fade">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3841.23!2d77.5952!3d14.6819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb14b7c8f23b1d7%3A0x35f31e88b6ee2038!2sParklane%20Bakers!5e0!3m2!1sen!2sin!4v1712345678"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-caption"><strong>Parklane Baker's & Sweets</strong><br>Subash Road, Gulzarpet, Anantapur – 515001<br>Inside Sree Devi Complex</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 <strong>Parklane Baker's & Sweets</strong> · Subash Road, Anantapur, Andhra Pradesh 515001</p>
+  <p style="margin-top:.4rem;font-size:.75rem;opacity:.55">📞 +91 77806 83283 &nbsp;·&nbsp; Open 9:30 AM – 9:30 PM · 7 Days a Week</p>
+</footer>
+
+<script>
+function filter(cat, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.card').forEach(c => {
+    c.classList.toggle('on', cat === 'all' || c.dataset.cat === cat);
+  });
+}
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), {threshold:.1});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
